@@ -980,10 +980,10 @@ body.admin-mode .container { max-width: 1120px; }
     body:not(.admin-mode) .container > header nav { justify-content: center; }
   }
 </style>
-<script src="./installation-profile.generated.js?v=2026-10-03-kiosk-clarity"></script>
-<script src="./temporary-classes-core.js?v=2026-10-03-kiosk-clarity"></script>
-<script src="./added-classes-kiosk.js?v=2026-10-03-kiosk-clarity"></script>
-<script src="./manager-review-config.generated.js?v=2026-10-03-kiosk-clarity"></script>
+<script src="./installation-profile.generated.js?v=2026-12-21-kiosk-warnings"></script>
+<script src="./temporary-classes-core.js?v=2026-12-21-kiosk-warnings"></script>
+<script src="./added-classes-kiosk.js?v=2026-12-21-kiosk-warnings"></script>
+<script src="./manager-review-config.generated.js?v=2026-12-21-kiosk-warnings"></script>
 <script src="./manager-read-client.js?v=2026-09-26-manager-ticket-a"></script>
 <script src="./manager-review-badge.js?v=2026-09-22-manager-pilot-a"></script>
 </head>
@@ -1535,10 +1535,10 @@ import {
   syncFailureCode,
   validLocalState,
   validPermanentRowId
-} from './sync-core.mjs?v=2026-10-03-kiosk-clarity';
+} from './sync-core.mjs?v=2026-12-21-kiosk-warnings';
 
 // Bump this revision whenever an offline shell asset changes.
-const OFFLINE_SHELL_REVISION = '2026-10-03-kiosk-clarity';
+const OFFLINE_SHELL_REVISION = '2026-12-21-kiosk-warnings';
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register(
     `/m1/service-worker.js?v=${encodeURIComponent(OFFLINE_SHELL_REVISION)}`,
@@ -2591,11 +2591,11 @@ function refreshNameDatalist() {
       messages.push(schedule.mode === 'disabled'
         ? 'Classes are unavailable on this tablet. Ask Andrew to check the schedule.'
         : 'This tablet uses a local class schedule; website updates are paused.');
+    } else if (phase === 'loading') {
+      messages.push('Checking today’s schedule. Only sign in if the list shows the class you taught.');
     } else if (phase === 'error' || !canonical || canonical.current === false) {
       warning = true;
       messages.push('The live schedule couldn’t be checked. This is a backup list. Only sign in for the class you taught. If it’s missing, tell Andrew.');
-    } else if (phase === 'loading') {
-      messages.push('Checking today’s classes. You can use the saved schedule.');
     }
     if (canonical?.status?.storageWarning || (canonical?.status?.reason && canonical.current !== false && phase !== 'error')) {
       warning = true;
@@ -5001,7 +5001,7 @@ function refreshNameDatalist() {
   loadSyncSettings();
   updateSyncStatus();
   if (BACKEND_ENABLED && IS_PRODUCTION_SYNC_ORIGIN && globalThis.M1_MANAGER_REVIEW_CONFIG?.reminders === true) {
-    import('./upload-evidence.mjs?v=2026-10-03-kiosk-clarity').then(({ startUploadEvidence }) => {
+    import('./upload-evidence.mjs?v=2026-12-21-kiosk-warnings').then(({ startUploadEvidence }) => {
       startUploadEvidence({ storage: localStorage, stateKey: LOCAL_STATE_KEY, installationKey: installationStorageKey,
         getState: loadLocalState });
     }).catch(() => {
@@ -5089,6 +5089,6 @@ function refreshNameDatalist() {
 
 })();
 </script>
-<script type="module" src="./staff-clock-client.mjs?v=2026-10-03-kiosk-clarity"></script>
+<script type="module" src="./staff-clock-client.mjs?v=2026-12-21-kiosk-warnings"></script>
 </body>
 </html>
