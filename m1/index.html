@@ -955,7 +955,6 @@ body.admin-mode .container { max-width: 1120px; }
   body:not(.admin-mode) .container > header nav { margin-top: 0; }
   body:not(.admin-mode) .m1-kiosk-brand { min-height: 46px; margin: 0; }
   body:not(.admin-mode) .m1-kiosk-brand img { max-height: 58px; }
-  #attendanceWarning { grid-column: 1 / -1; }
   .device-tools-panel {
     position: absolute; right: 0; top: calc(100% + 8px); z-index: 8;
     width: min(420px, calc(100vw - 40px)); max-height: 65vh; overflow: auto;
@@ -987,7 +986,6 @@ body.admin-mode .container { max-width: 1120px; }
 <script src="./manager-review-config.generated.js?v=2026-10-03-kiosk-clarity"></script>
 <script src="./manager-read-client.js?v=2026-09-26-manager-ticket-a"></script>
 <script src="./manager-review-badge.js?v=2026-09-22-manager-pilot-a"></script>
-<script src="./attendance-warning.js?v=2026-09-27-workflow-a"></script>
 </head>
 <body>
 <div class="container">
@@ -1025,7 +1023,6 @@ body.admin-mode .container { max-width: 1120px; }
         </div>
       </details>
     </nav>
-    <p id="attendanceWarning" role="status" aria-live="polite" style="margin:10px 0 0;color:var(--warn);font-size:14px;line-height:1.4;overflow-wrap:anywhere" hidden></p>
   </header>
 
   <section id="promotionsPanel" class="m1-promotions" aria-label="Belt and Stripe Log" hidden></section>
@@ -2596,7 +2593,7 @@ function refreshNameDatalist() {
         : 'This tablet uses a local class schedule; website updates are paused.');
     } else if (phase === 'error' || !canonical || canonical.current === false) {
       warning = true;
-      messages.push('The current class schedule could not be checked. Showing a saved or backup schedule; confirm your class before signing in.');
+      messages.push('The live schedule couldn’t be checked. This is a backup list. Only sign in for the class you taught. If it’s missing, tell Andrew.');
     } else if (phase === 'loading') {
       messages.push('Checking today’s classes. You can use the saved schedule.');
     }
